@@ -1,0 +1,57 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Build DxLib Project",
+            "command": "g++",
+            "args": [
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                
+                // DxLibのフォルダ（ヘッダとライブラリの場所）を指定
+                "-I", "${workspaceFolder}\\DxLib",
+                "-L", "${workspaceFolder}\\DxLib",
+                
+                // DxLibを使うためのおまじない
+                "-DDX_GCC_COMPILE",
+                
+                // 必要な部品（ライブラリ）をすべて連結する
+                "-lDxLib",
+                "-lDxUseCLib",
+                "-lDxDrawFunc",
+                "-ljpeg",
+                "-lpng",
+                "-lzlib",
+                "-ltiff",
+                "-ltheora_static",
+                "-lvorbis_static",
+                "-lvorbisfile_static",
+                "-logg_static",
+                "-lbulletdynamics",
+                "-lbulletcollision",
+                "-lbulletmath",
+                "-lopusfile",
+                "-lopus",
+                "-lsilk_common",
+                "-lcelt",
+                
+                // 黒いコンソール窓を背後に出さないための設定
+                "-mwindows"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "DxLib (MinGW) を使ったコンパイル"
+        }
+    ]
+}
